@@ -10,6 +10,7 @@ import Walking from "./pages/Walking";
 import Respirometer from "./pages/Respirometer";
 import Appointments from "./pages/Appointments";
 import MedicalReports from "./pages/MedicalReports";
+import Sugar from "./pages/Sugar";
 import AdminMedicines from "./pages/admin/AdminMedicines";
 import Inventory from "./pages/admin/Inventory";
 import AdminAppointments from "./pages/admin/AdminAppointments";
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="appointments"   element={<Appointments />} />
           {/* Medical reports: accessible by both roles */}
           <Route path="medical-reports" element={<MedicalReports />} />
+          <Route path="sugar"           element={<Sugar />} />
           {isAdmin && (
             <>
               <Route path="admin/medicines"    element={<AdminMedicines />} />
