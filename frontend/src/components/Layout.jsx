@@ -18,6 +18,7 @@ const FATHER_NAV = [
   ["/respirometer",  "wind",         "Breathe"],
   ["/appointments",  "stethoscope",  "Doctor"],
   ["/medical-reports","file-text",   "Reports"],
+  ["/sugar",          "target",       "Sugar"],
 ];
 const ADMIN_NAV = [
   ["/",                   "home",       "Home"],
@@ -26,6 +27,7 @@ const ADMIN_NAV = [
   ["/admin/appointments", "calendar",   "Visits"],
   ["/admin/reports",      "bar-chart",  "Reports"],
   ["/medical-reports",    "file-text",  "Med Files"],
+  ["/sugar",              "target",     "Sugar"],
   ["/admin/settings",     "sliders",    "Settings"],
 ];
 
