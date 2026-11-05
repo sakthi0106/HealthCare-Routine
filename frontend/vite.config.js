@@ -1,8 +1,20 @@
-import { defineConfig } from "vite";
+import { defineConfig, splitVendorChunkPlugin } from "vite";
 import react from "@vitejs/plugin-react";
 
-// In development, /api calls are forwarded to the FastAPI backend, so you do not need CORS or VITE_API_URL.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), splitVendorChunkPlugin()],
   server: { port: 5173, proxy: { "/api": "http://127.0.0.1:8000" } },
+  build: {
+    target: "es2020",
+    chunkSizeWarningLimit: 1400,
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          if (id.includes("plotly")) return "plotly";
+          if (id.includes("react-router")) return "router";
+          if (id.includes("node_modules")) return "vendor";
+        },
+      },
+    },
+  },
 });
