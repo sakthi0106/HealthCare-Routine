@@ -1,3 +1,14 @@
+/* Auto-detect system dark/light before JS loads – prevents white flash on Android */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b1020; --card: rgba(255,255,255,.07); --text: #eef2ff; --muted: #a9b6d6;
+    --line: rgba(255,255,255,.16); --primary: #2dd4bf; --primary-dark: #5eead4;
+    --ok: #4ade80; --ok-bg: rgba(74,222,128,.12); --warn: #fbbf24; --warn-bg: rgba(251,191,36,.12);
+    --danger: #f87171; --danger-bg: rgba(248,113,113,.14); --info: #93c5fd; --info-bg: rgba(147,197,253,.14);
+  }
+  html:not([data-theme="light"]) body { background: #0b1020; }
+}
 /* =========================================================
    Family Health Companion – Modern Healthcare Design System
    ========================================================= */
@@ -228,7 +239,9 @@ html:not([data-theme="dark"]) body {
 .btn-ghost:hover { background: var(--primary-light); }
 .btn-small   { min-height: 40px; padding: .2rem .75rem; font-size: .82rem; border-radius: 8px; }
 .btn-row     { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
-.btn-row .btn{ flex: 1 1 80px; }
+.btn-row .btn{ flex: 1 1 80px; min-width: 0; }
+/* On very narrow screens, action buttons stack vertically */
+@media (max-width: 360px) { .btn-row { flex-direction: column; } .btn-row .btn { flex: none; width: 100%; } }
 .btn-block   { width: 100%; }
 
 /* ── Water Quick-Add Buttons ─────────────────────────────── */
@@ -751,3 +764,33 @@ tbody tr:hover { background: rgba(13,148,136,.04); }
 [data-theme="dark"] .pin-input { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.22); color: var(--text); }
 [data-theme="dark"] .profile-btn { background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); }
 [data-theme="dark"] .profile-btn:hover { background: var(--primary-light); }
+
+/* ---- Sugar tracking page ---- */
+.sugar-tiles { margin-bottom: 1rem; }
+.sugar-tiles .tile { position: relative; padding-bottom: 1.8rem; }
+.tile-normal { border-left: 4px solid #16a37a; }
+.tile-elevated { border-left: 4px solid #f59e0b; }
+.tile-high { border-left: 4px solid #ef4444; }
+.tile-low { border-left: 4px solid #3b82f6; }
+.sugar-state { position: absolute; bottom: .4rem; left: .8rem; font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sugar-row { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+.sugar-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+.sugar-state-normal  { color: #16a37a; font-weight: 700; }
+.sugar-state-elevated { color: #f59e0b; font-weight: 700; }
+.sugar-state-high    { color: #ef4444; font-weight: 700; }
+.sugar-state-low     { color: #3b82f6; font-weight: 700; }
+.badge-sugar { padding: .15rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 800; }
+.badge-sugar-normal   { background: rgba(22,163,74,.12);  color: #15803d; }
+.badge-sugar-elevated { background: rgba(245,158,11,.14); color: #92400e; }
+.badge-sugar-high     { background: rgba(239,68,68,.14);  color: #b91c1c; }
+.badge-sugar-low      { background: rgba(59,130,246,.14); color: #1d4ed8; }
+[data-theme="dark"] .badge-sugar-normal   { color: #4ade80; }
+[data-theme="dark"] .badge-sugar-elevated { color: #fbbf24; }
+[data-theme="dark"] .badge-sugar-high     { color: #f87171; }
+[data-theme="dark"] .badge-sugar-low      { color: #93c5fd; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .badge-sugar-normal   { color: #4ade80; }
+  html:not([data-theme="light"]) .badge-sugar-elevated { color: #fbbf24; }
+  html:not([data-theme="light"]) .badge-sugar-high     { color: #f87171; }
+  html:not([data-theme="light"]) .badge-sugar-low      { color: #93c5fd; }
+}
