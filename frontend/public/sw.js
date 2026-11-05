@@ -1,6 +1,6 @@
 // Service worker: lets the app install, load fast, and show reminders.
 // API calls are NEVER cached, so health data is always fresh.
-const CACHE = "fhc-shell-v2";
+const CACHE = "fhc-shell-v3";
 const SHELL = ["/", "/index.html", "/manifest.json", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
