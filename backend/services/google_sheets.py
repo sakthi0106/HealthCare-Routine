@@ -755,6 +755,34 @@ def add_blood_sugar(glucose_level: int, meal_context: str = "Fasting", date_str:
     return get_blood_sugar_today()
 
 
+def update_blood_sugar(log_id: str, glucose_level: int = None, meal_context: str = None,
+                       date_str: str = None, time_str: str = None, notes: str = None) -> dict:
+    with _lock:
+        _find_log("Blood_Sugar_Log", log_id, "blood sugar")
+        updates = {}
+        if glucose_level is not None:
+            updates["glucose_level"] = str(int(glucose_level))
+        if meal_context is not None:
+            updates["meal_context"] = meal_context
+        if date_str:
+            d = tu.parse_date(date_str)
+            _not_future(d)
+            updates["date"] = d.isoformat()
+        if time_str is not None:
+            updates["time"] = time_str
+        if notes is not None:
+            updates["notes"] = notes
+        if updates:
+            get_store().update("Blood_Sugar_Log", "log_id", log_id, updates)
+        return get_blood_sugar_today()
+
+
+def get_all_blood_sugar_logs(limit: int = 200) -> list:
+    rows = get_store().read("Blood_Sugar_Log")
+    out = [_sugar_out(r) for r in rows if r.get("log_id")]
+    return sorted(out, key=lambda r: (r["date"], r["time"]), reverse=True)[:limit]
+
+
 def delete_blood_sugar(log_id: str) -> dict:
     with _lock:
         _find_log("Blood_Sugar_Log", log_id, "blood sugar")
