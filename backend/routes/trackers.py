@@ -100,3 +100,80 @@ def blood_sugar_add(body: BloodSugarIn):
 @router.delete("/blood-sugar/{log_id}")
 def blood_sugar_delete(log_id: str):
     return sheets.delete_blood_sugar(log_id)
+
+
+# ---- /api/sugar: used by Sugar.jsx (maps FBS/PPBS <-> meal_context) ----
+class SugarIn(BaseModel):
+    value_mg_dl: int = Field(gt=20, le=800)
+    type: str = Field(default="FBS", pattern="^(FBS|PPBS)$")
+    date: Optional[str] = None
+    time: Optional[str] = None
+    notes: Optional[str] = Field(default="", max_length=300)
+
+
+class SugarUpdate(BaseModel):
+    value_mg_dl: Optional[int] = Field(default=None, gt=20, le=800)
+    type: Optional[str] = Field(default=None, pattern="^(FBS|PPBS)$")
+    date: Optional[str] = None
+    time: Optional[str] = None
+    notes: Optional[str] = Field(default=None, max_length=300)
+
+
+def _type_to_ctx(t: str) -> str:
+    return "Fasting" if t == "FBS" else "Post-meal"
+
+
+def _ctx_to_type(ctx: str) -> str:
+    return "FBS" if str(ctx).lower().startswith("fast") else "PPBS"
+
+
+def _sugar_view(raw: dict) -> dict:
+    """Convert the internal representation to what Sugar.jsx expects."""
+    return {
+        "log_id": raw["log_id"],
+        "date": raw["date"],
+        "time": raw["time"],
+        "type": _ctx_to_type(raw.get("meal_context", "Fasting")),
+        "value_mg_dl": raw["glucose_level"],
+        "notes": raw.get("notes", ""),
+    }
+
+
+@router.get("/sugar")
+def sugar_list():
+    rows = sheets.get_all_blood_sugar_logs(200)
+    return {"readings": [_sugar_view(r) for r in rows]}
+
+
+@router.post("/sugar")
+def sugar_add(body: SugarIn):
+    result = sheets.add_blood_sugar(
+        glucose_level=body.value_mg_dl,
+        meal_context=_type_to_ctx(body.type),
+        date_str=body.date,
+        time_str=body.time,
+        notes=body.notes or "",
+    )
+    all_rows = sheets.get_all_blood_sugar_logs(200)
+    return {"readings": [_sugar_view(r) for r in all_rows]}
+
+
+@router.put("/sugar/{log_id}")
+def sugar_update(log_id: str, body: SugarUpdate):
+    sheets.update_blood_sugar(
+        log_id=log_id,
+        glucose_level=body.value_mg_dl,
+        meal_context=_type_to_ctx(body.type) if body.type else None,
+        date_str=body.date,
+        time_str=body.time,
+        notes=body.notes,
+    )
+    all_rows = sheets.get_all_blood_sugar_logs(200)
+    return {"readings": [_sugar_view(r) for r in all_rows]}
+
+
+@router.delete("/sugar/{log_id}")
+def sugar_delete(log_id: str):
+    sheets.delete_blood_sugar(log_id)
+    all_rows = sheets.get_all_blood_sugar_logs(200)
+    return {"readings": [_sugar_view(r) for r in all_rows]}
