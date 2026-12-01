@@ -15,7 +15,6 @@ const FATHER_NAV = [
   ["/medicines",     "pill",         "Pills"],
   ["/water",         "droplet",      "Water"],
   ["/walking",       "footprints",   "Walk"],
-  ["/respirometer",  "wind",         "Breathe"],
   ["/appointments",  "stethoscope",  "Doctor"],
   ["/medical-reports","file-text",   "Reports"],
   ["/sugar",          "target",       "Sugar"],
