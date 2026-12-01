@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 import { api } from "../services/api";
 import { Card, ErrorBox, Loading, ProgressBar, StatusBadge } from "../components/ui";
-import { DoseActions, SessionActions } from "../components/DoseActions";
+import { DoseActions } from "../components/DoseActions";
 import ReminderSetup from "../components/ReminderSetup";
 import DashboardCharts from "../components/DashboardCharts";
 import { useAuth } from "../hooks/useAuth";
@@ -36,7 +36,6 @@ export default function Home() {
   const { medicines: m, water, walking, respirometer: r, next_appointment: appt, low_stock: low } = d;
   const dueDoses   = m.items.filter((i) => i.state === "due");
   const nextDose   = m.next;
-  const dueSession = r.items.find((i) => i.state === "due");
   const lastTaken  = [...m.items].filter((i) => i.taken_time).sort((a, b) => b.taken_time.localeCompare(a.taken_time))[0];
 
   // Display names (passed from backend greeting)
@@ -96,10 +95,7 @@ export default function Home() {
             <b>🚶 {walking.total_minutes}m</b>
             <span>{walking.total_km} km</span>
           </div>
-          <div className="tile">
-            <b>🫁 {r.completed}/{r.total}</b>
-            <span>Breathing</span>
-          </div>
+
         </div>
         {appt && (
           <div className="row">
@@ -159,18 +155,7 @@ export default function Home() {
         </Link>
       </Card>
 
-      {/* ── Respirometer card ─────────────────────── */}
-      <Card icon="🫁" title="Respirometer" to="/respirometer">
-        {r.total === 0 ? (
-          <p className="muted">No sessions are scheduled.</p>
-        ) : (
-          <>
-            <p className="big">{r.completed} / {r.total} <small>sessions today</small></p>
-            {r.next && <p>Next session: <strong>{fmtTime(r.next.scheduled_time)}</strong></p>}
-            {dueSession && <SessionActions session={dueSession} onDone={reload} />}
-          </>
-        )}
-      </Card>
+      {/* Respirometer card removed – still accessible via nav tab */}
 
       {/* ── Appointment card ──────────────────────── */}
       <Card icon="🏥" title="Appointments" to="/appointments">
