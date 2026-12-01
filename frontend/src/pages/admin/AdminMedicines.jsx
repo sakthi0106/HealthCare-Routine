@@ -67,6 +67,19 @@ export default function AdminMedicines() {
     }
   };
 
+  const toggleActive = async (m) => {
+    try {
+      await api(`/api/medicines/${m.medicine_id}`, {
+        method: "PUT",
+        body: { active: !m.active },
+      });
+      toast(m.active ? `${m.medicine_name} disabled – no more reminders` : `${m.medicine_name} enabled ✓`);
+      reload();
+    } catch (e) {
+      toast(e.message, "error");
+    }
+  };
+
   return (
     <>
       <h1>💊 Manage Medicines</h1>
@@ -85,6 +98,13 @@ export default function AdminMedicines() {
           <div className="row"><span>Repeats</span><strong>{repeatText(m)}</strong></div>
           <div className="row"><span>Stock / reorder at</span><strong>{m.current_stock} / {m.reorder_level}</strong></div>
           <div className="btn-row">
+            <button
+              className={`btn ${m.active ? "btn-outline" : "btn-ok"}`}
+              onClick={() => toggleActive(m)}
+              title={m.active ? "Disable this medicine (stop reminders)" : "Enable this medicine (resume reminders)"}
+            >
+              {m.active ? "⏸ Disable" : "▶ Enable"}
+            </button>
             <button className="btn btn-outline" onClick={() => openEdit(m)}>Edit</button>
             <button className="btn btn-outline" onClick={() => remove(m)}>Delete</button>
           </div>
