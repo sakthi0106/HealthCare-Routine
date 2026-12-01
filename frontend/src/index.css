@@ -794,3 +794,23 @@ tbody tr:hover { background: rgba(13,148,136,.04); }
   html:not([data-theme="light"]) .badge-sugar-high     { color: #f87171; }
   html:not([data-theme="light"]) .badge-sugar-low      { color: #93c5fd; }
 }
+
+/* ── Passwordless login ── */
+.login-hint { text-align: center; color: var(--muted); font-size: 1rem; margin: .2rem 0 1.2rem; }
+.login-role-row--large { display: flex; gap: 1rem; justify-content: center; }
+.login-role-btn--lg {
+  flex: 1; max-width: 180px; min-height: 130px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .4rem;
+  border-radius: 20px; border: 2px solid var(--line);
+  background: var(--card); cursor: pointer; transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.login-role-btn--lg:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); border-color: var(--primary); }
+.login-role-btn--lg:disabled { opacity: .6; }
+.login-role-btn--lg.busy { border-color: var(--primary); }
+.login-role-icon  { font-size: 2.6rem; line-height: 1; }
+.login-role-label { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+.login-role-sub   { font-size: .78rem; color: var(--muted); }
+
+/* ── Medicine enable/disable ── */
+.btn-row .btn[title*="Disable"] { border-color: var(--warn); color: var(--warn); }
+.btn-row .btn[title*="Disable"]:hover { background: var(--warn-bg); }
