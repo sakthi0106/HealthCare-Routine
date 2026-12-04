@@ -65,12 +65,11 @@ function formatDate(iso) {
 }
 
 // ── Today's Progress – Horizontal Progress Bars ───────────────────────────────
-export function TodayProgressChart({ medicines, water, walking, respirometer }) {
+export function TodayProgressChart({ medicines, water, walking }) {
   const rows = [
     { label: "Medicines",   pct: pct(medicines.taken, medicines.total),            detail: `${medicines.taken} of ${medicines.total} doses`,               color: C.ok },
     { label: "Water",       pct: pct(water.ml, water.target),                      detail: `${fmtMl(water.ml)} of ${fmtMl(water.target || 0)}`,            color: C.blue },
     { label: "Walking",     pct: pct(walking.minutes, walking.target),             detail: `${Math.round(walking.minutes)} of ${walking.target ?? 0} min`,   color: C.warn },
-    { label: "Breathing",   pct: pct(respirometer.completed, respirometer.total), detail: `${respirometer.completed} of ${respirometer.total} sessions`, color: C.purple },
   ];
 
   return (
