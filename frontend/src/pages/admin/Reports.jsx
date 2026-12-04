@@ -5,7 +5,6 @@ import {
   BloodSugarChart,
   MedicineChart,
   OverallHealthChart,
-  RespirometerChart,
   TodayProgressChart,
   WalkingChart,
   WaterChart,
@@ -74,8 +73,7 @@ export default function Reports() {
               medicineSummary={h.medicine?.summary}
               waterSummary={{ total_ml: h.water?.total_ml, target: (settings?.water_target_ml || 2500) * (h.days_in_range || 1) }}
               walkingSummary={{ total_minutes: h.walking?.total_minutes, target: (settings?.walking_target_minutes || 30) * (h.days_in_range || 1) }}
-              respSummary={h.respirometer?.summary}
-            />
+              />
           </Card>
 
           {!trend && (
@@ -84,8 +82,7 @@ export default function Reports() {
                 medicines={{ taken: h.medicine.summary.taken, total: h.medicine.summary.scheduled }}
                 water={{ ml: h.water.total_ml, target: settings?.water_target_ml }}
                 walking={{ minutes: h.walking.total_minutes, target: settings?.walking_target_minutes }}
-                respirometer={{ completed: h.respirometer.summary.completed, total: h.respirometer.summary.scheduled }}
-              />
+                      />
             </Card>
           )}
 
@@ -134,15 +131,6 @@ export default function Reports() {
             {trend && <WalkingChart days={h.walking.days} />}
           </Card>
 
-          {/* Respirometer */}
-          <Card icon="🫁" title="Breathing Routine (Respirometer)">
-            <div className="tiles">
-              <div className="tile"><b>{h.respirometer.summary.completed}</b><span>Completed</span></div>
-              <div className="tile"><b>{h.respirometer.summary.scheduled}</b><span>Scheduled</span></div>
-              <div className="tile"><b>{h.respirometer.summary.skipped}</b><span>Skipped</span></div>
-            </div>
-            {trend && <RespirometerChart days={h.respirometer.days} />}
-          </Card>
 
           <p className="small muted center">
             Interactive analytical charts powered by Chart.js · Data updates dynamically as activities are logged.
