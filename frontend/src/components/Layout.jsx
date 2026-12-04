@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import useReminders from "../hooks/useReminders";
-import AIChat from "./AIChat";
 import { Disclaimer, Modal, Field } from "./ui";
 import Icon from "./Icon";
 import { api } from "../services/api";
@@ -33,7 +32,6 @@ const ADMIN_NAV = [
 export default function Layout() {
   const { isAdmin, logout } = useAuth();
   const toast = useToast();
-  const [chatOpen, setChatOpen]       = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const { banners, dismiss }          = useReminders();
   const nav = isAdmin ? ADMIN_NAV : FATHER_NAV;
@@ -130,11 +128,6 @@ export default function Layout() {
         <Disclaimer />
       </main>
 
-      {/* ── AI Chat FAB ───────────────────────────── */}
-      <button className="fab" onClick={() => setChatOpen(true)} aria-label="Open AI Assistant">
-        <span aria-hidden="true">🤖</span> Ask AI
-      </button>
-      {chatOpen && <AIChat onClose={() => setChatOpen(false)} />}
 
       {/* ── Profile Modal ─────────────────────────── */}
       {profileOpen && (
