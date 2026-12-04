@@ -7,7 +7,6 @@ import Home from "./pages/Home";
 import Medicines from "./pages/Medicines";
 import Water from "./pages/Water";
 import Walking from "./pages/Walking";
-import Respirometer from "./pages/Respirometer";
 import Appointments from "./pages/Appointments";
 import MedicalReports from "./pages/MedicalReports";
 import Sugar from "./pages/Sugar";
@@ -33,7 +32,6 @@ export default function App() {
           <Route path="medicines"      element={<Medicines />} />
           <Route path="water"          element={<Water />} />
           <Route path="walking"        element={<Walking />} />
-          <Route path="respirometer"   element={<Respirometer />} />
           <Route path="appointments"   element={<Appointments />} />
           {/* Medical reports: accessible by both roles */}
           <Route path="medical-reports" element={<MedicalReports />} />
