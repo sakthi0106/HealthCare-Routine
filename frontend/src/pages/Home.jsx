@@ -33,6 +33,13 @@ export default function Home() {
 
   if (!d) return error ? <ErrorBox message={error} onRetry={reload} /> : <Loading />;
 
+  const {
+    medicines: m = { items: [], taken: 0, total: 0, next: null },
+    water = { total_ml: 0, target_ml: 0 },
+    walking = { total_minutes: 0, total_km: 0, target_minutes: 0 },
+    next_appointment: appt = null,
+    low_stock: low = [],
+  } = d;
   const dueDoses   = m.items.filter((i) => i.state === "due");
   const nextDose   = m.next;
   const lastTaken  = [...m.items].filter((i) => i.taken_time).sort((a, b) => b.taken_time.localeCompare(a.taken_time))[0];

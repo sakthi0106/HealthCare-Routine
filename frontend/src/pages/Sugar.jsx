@@ -15,9 +15,10 @@ import { useState } from "react";
 import useFetch from "../hooks/useFetch";
 import { api } from "../services/api";
 import { useToast } from "../hooks/useToast";
-import { Card, ErrorBox, Field, Loading, Modal, StatusBadge } from "../components/ui";
-import LiveChart from "../components/LiveChart";
-import { fmtDate, fmtShortDate, fmtTime, todayISO } from "../utils/format";
+import { Card, ErrorBox, Field, Loading, Modal } from "../components/ui";
+import { Line } from "react-chartjs-2";
+import "../components/charts";
+import { fmtShortDate, fmtTime, todayISO } from "../utils/format";
 
 // Reference ranges – these are general informational bands only.
 // NEVER change them based on a user request; the doctor sets the patient's real targets.
@@ -176,22 +177,56 @@ export default function Sugar() {
 }
 
 function SugarChart({ fbs, ppbs }) {
-  const mk = (arr, name, color) => ({
-    type: "scatter", mode: "lines+markers", name,
-    x: arr.map((r) => r.date + (r.time ? "T" + r.time : "T12:00")),
-    y: arr.map((r) => r.value_mg_dl),
-    line: { color, width: 2.5 }, marker: { size: 8, color },
-    hovertemplate: `%{x|%d %b %H:%M}<br>${name}: %{y} mg/dL<extra></extra>`,
-  });
-  const shapes = [
-    { type: "rect", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 70, y1: 100, fillcolor: "rgba(22,163,74,.07)", line: { width: 0 }, layer: "below" },
-    { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 126, y1: 126, line: { color: "#ef4444", dash: "dot", width: 1.5 } },
+  const byDate = new Map();
+  const addPoint = (arr, key) => {
+    for (const r of arr) {
+      const bucket = byDate.get(r.date) || { fbs: [], ppbs: [] };
+      bucket[key].push(Number(r.value_mg_dl));
+      byDate.set(r.date, bucket);
+    }
+  };
+  addPoint(fbs, "fbs");
+  addPoint(ppbs, "ppbs");
+
+  const dates = [...byDate.keys()].sort();
+  const avg = (vals) => (vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null);
+  const labels = dates.map((d) => fmtShortDate(d));
+  const fbsData = dates.map((d) => avg(byDate.get(d).fbs));
+  const ppbsData = dates.map((d) => avg(byDate.get(d).ppbs));
+
+  const datasets = [
+    {
+      label: "FBS (mg/dL)",
+      data: fbsData,
+      borderColor: "#f97316",
+      backgroundColor: "rgba(249,115,22,0.12)",
+      borderWidth: 2.5,
+      pointRadius: 4,
+      spanGaps: true,
+    },
+    {
+      label: "PPBS (mg/dL)",
+      data: ppbsData,
+      borderColor: "#8b5cf6",
+      backgroundColor: "rgba(139,92,246,0.12)",
+      borderWidth: 2.5,
+      pointRadius: 4,
+      spanGaps: true,
+    },
   ];
+
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom" } },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: "mg/dL" } },
+    },
+  };
+
   return (
-    <LiveChart
-      data={[mk(fbs, "FBS", "#f97316"), mk(ppbs, "PPBS", "#8b5cf6")]}
-      layout={{ yaxis: { title: "mg/dL", rangemode: "tozero" }, shapes }}
-      height={280}
-    />
+    <div style={{ height: 280 }}>
+      <Line data={{ labels, datasets }} options={options} />
+    </div>
   );
 }

@@ -373,15 +373,14 @@ export function OverallHealthChart({ medicineSummary, waterSummary, walkingSumma
   const medPct = medicineSummary?.scheduled ? Math.round((medicineSummary.taken * 100) / medicineSummary.scheduled) : 0;
   const waterPct = waterSummary?.target ? Math.min(100, Math.round((waterSummary.total_ml * 100) / waterSummary.target)) : 0;
   const walkPct = walkingSummary?.target ? Math.min(100, Math.round((walkingSummary.total_minutes * 100) / walkingSummary.target)) : 0;
-  const respPct = respSummary?.scheduled ? Math.round((respSummary.completed * 100) / respSummary.scheduled) : 0;
 
   const data = {
-    labels: ["Medication Adherence", "Water Goal", "Walking Activity", "Breathing Routine"],
+    labels: ["Medication Adherence", "Water Goal", "Walking Activity"],
     datasets: [
       {
         label: "Completion Rate (%)",
-        data: [medPct, waterPct, walkPct, respPct],
-        backgroundColor: [C.ok, C.blue, C.warn, C.purple],
+        data: [medPct, waterPct, walkPct],
+        backgroundColor: [C.ok, C.blue, C.warn],
         borderRadius: 8,
       },
     ],
@@ -400,7 +399,7 @@ export function OverallHealthChart({ medicineSummary, waterSummary, walkingSumma
     },
   };
 
-  const overallAvg = Math.round((medPct + waterPct + walkPct + respPct) / 4);
+  const overallAvg = Math.round((medPct + waterPct + walkPct) / 3);
 
   return (
     <div>

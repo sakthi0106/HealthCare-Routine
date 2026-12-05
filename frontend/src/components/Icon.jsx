@@ -118,6 +118,14 @@ export default function Icon({ name, size = 22, className = "icon" }) {
           <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
         </svg>
       );
+    case "target":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+      );
     case "moon":
       return (
         <svg {...props}>
