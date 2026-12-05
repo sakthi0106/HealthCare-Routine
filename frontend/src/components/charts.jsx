@@ -5,7 +5,6 @@
  * - MedicineChart (Stacked bars of doses)
  * - WaterChart (Water volume with daily target line)
  * - WalkingChart (Duration & distance)
- * - RespirometerChart (Breathing sessions)
  * - BloodSugarChart (Glucose measurements & trends with target range)
  * - OverallHealthChart (Multi-metric healthcare adherence)
  * - StockChart (Admin inventory status)
@@ -157,19 +156,6 @@ export function WalkingChart({ days }) {
   return <div style={{ height: 300 }}><Bar data={data} options={opts} /></div>;
 }
 
-// ── Respirometer Chart – Bar + Line ──────────────────────────────────────────
-export function RespirometerChart({ days }) {
-  const labels = days.map((d) => formatDate(d.date));
-  const data = {
-    labels,
-    datasets: [
-      { label: "Completed",  data: days.map((d) => d.completed),  backgroundColor: C.okFade,   borderColor: C.ok,    borderWidth: 2, borderRadius: 4, fill: true },
-      { label: "Scheduled",  data: days.map((d) => d.scheduled),  type: "line", borderColor: C.muted, borderDash: [5, 3], borderWidth: 2, pointRadius: 2, fill: false },
-    ],
-  };
-  const opts = { ...BASE_OPTS, scales: { ...BASE_OPTS.scales, y: { ...BASE_OPTS.scales.y, ticks: { stepSize: 1 } } } };
-  return <div style={{ height: 300 }}><Bar data={data} options={opts} /></div>;
-}
 
 // ── Blood Sugar Chart – FBS / PPBS Trends & Full Report ──────────────────────
 const FBS_CONTEXTS  = ["Fasting"];
@@ -383,7 +369,7 @@ export function BloodSugarChart({ days = [], logs = [] }) {
 }
 
 // ── Overall Healthcare Activity Chart ─────────────────────────────────────────
-export function OverallHealthChart({ medicineSummary, waterSummary, walkingSummary, respSummary }) {
+export function OverallHealthChart({ medicineSummary, waterSummary, walkingSummary }) {
   const medPct = medicineSummary?.scheduled ? Math.round((medicineSummary.taken * 100) / medicineSummary.scheduled) : 0;
   const waterPct = waterSummary?.target ? Math.min(100, Math.round((waterSummary.total_ml * 100) / waterSummary.target)) : 0;
   const walkPct = walkingSummary?.target ? Math.min(100, Math.round((walkingSummary.total_minutes * 100) / walkingSummary.target)) : 0;
